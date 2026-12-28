@@ -116,7 +116,7 @@ dialog .row button{flex:1}
 <div class="card"><h2>ELIGE CÓMO DEJARLO AL DÍA, A TU MANERA</h2>
 <button class="opt" id="bizumBtn"><span class="ic">📱</span><span><span class="q">¿Te gustaría dejarlo al día por Bizum?</span><small id="bizumNum"></small></span><span class="go">Copiar</span></button>
 <button class="opt" id="ibanBtn"><span class="ic">🏦</span><span><span class="q">¿Te gustaría dejarlo al día por IBAN?</span><small id="ibanNum"></small></span><span class="go">Copiar</span></button>
-<button class="opt" id="cardBtn"><span class="ic">💳</span><span><span class="q">¿Quieres que te generemos un enlace seguro?</span><small id="cardInfo">Con tarjeta, te enviamos el enlace</small></span><span class="go">Solicita tu enlace seguro</span></button>
+<button class="opt" id="cardBtn"><span class="ic">💳</span><span><span class="q">¿Prefieres con tarjeta?</span><small id="cardInfo">Te enviamos un enlace seguro</small></span><span class="go">Solicitar</span></button>
 <button class="big wa" id="waBtn">💬 Enviar soporte por WhatsApp</button>
 <button class="big voice" id="voiceBtn">🔊 Escuchar</button>
 </div>
@@ -174,14 +174,14 @@ ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;x.save();x.translate(p.x,
 x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);x.restore()});
 if(t<95)requestAnimationFrame(anim);else c.remove()})()}
 function pick(id){document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.id===id))}
-const waLink=t=>`https://api.whatsapp.com/send?phone=34${wa}&text=${encodeURIComponent(t)}`;
+const waLink=t=>`https://wa.me/34${wa}&text=${encodeURIComponent(t)}`;
 document.getElementById('bizumBtn').onclick=()=>{pick('bizumBtn');copy(bizum,`Bizum copiado: ${bizum} 📱`);confetti();bubble.innerHTML=pasos[1];hablar(true,1,()=>{bubble.innerHTML='Cuando lo dejes al día, envíame el <b>soporte por WhatsApp</b> y listo. ¡Gracias por tu confianza! 💚';hablar(true,3)});document.querySelector('.saldo').scrollIntoView({behavior:'smooth'})};
 document.getElementById('ibanBtn').onclick=()=>{pick('ibanBtn');bubble.innerHTML='Perfecto, por <b>IBAN</b>. Ya te copié el número, pégalo en tu banco y deja tu saldo al día. 🏦';if(iban){copy(iban.replace(/\s/g,''),'IBAN copiado 🏦');confetti();hablar(true,4,()=>{bubble.innerHTML='Cuando lo dejes al día, envíame el <b>soporte por WhatsApp</b> y listo. ¡Gracias por tu confianza! 💚';hablar(true,3)})}else{hablar(true,4);let t='Hola, voy a dejar al día mi saldo pendiente por IBAN. ¿Me compartes tu número de IBAN, por favor?';if(nombre)t+=` Soy ${nombre}.`;if(monto>0)t+=` Mi saldo es ${fmt(monto)}.`;setTimeout(()=>location.href=waLink(t+' Gracias.'),3500)}};
 document.getElementById('cardBtn').onclick=()=>{pick('cardBtn');confetti();
 let t='Hola, voy a dejar al día mi saldo pendiente con tarjeta. ¿Me generas mi enlace seguro, por favor?';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=`. Mi saldo es ${fmt(monto)}`;
 if(recargo>0&&monto>0)t+=` y con el recargo del ${recargo}% serían ${fmt(monto*(1+recargo/100))}`;
-bubble.innerHTML='Perfecto, con <b>tarjeta</b>. Toca enviar en WhatsApp y te genero tu <b>enlace seguro</b>. 💳';hablar(true,5);setTimeout(()=>location.href=waLink(t+'. Gracias.'),3500)};
+bubble.innerHTML='Perfecto, con <b>tarjeta</b>. Toca enviar en WhatsApp y te genero tu <b>enlace seguro</b>. 💳';hablar(true,5);setTimeout(()=>location.href=waLink(t+'. Gracias.'),1800)};
 document.getElementById('waBtn').onclick=()=>{
 let t='Hola, ya dejé al día mi saldo pendiente';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=` (${fmt(monto)}${concepto?', '+concepto:''})`;
