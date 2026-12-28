@@ -182,7 +182,7 @@ document.getElementById('cardBtn').onclick=()=>{pick('cardBtn');confetti();
 let t='Hola, voy a dejar al día mi saldo pendiente con tarjeta. ¿Me generas mi enlace seguro, por favor?';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=`. Mi saldo es ${fmt(monto)}`;
 if(monto>0)t+=`. Entiendo que por enlace seguro se suma un recargo del 7,5% y el total sería ${fmt(monto*1.075)}`;
-bubble.innerHTML='Perfecto, con <b>tarjeta</b>. Toca enviar en WhatsApp y te genero tu <b>enlace seguro</b>. 💳';hablar(true,5);setTimeout(()=>location.href=waLink(t+'. Gracias.'),1800)};
+bubble.innerHTML='Perfecto, con <b>tarjeta</b>. Toca enviar en WhatsApp y te genero tu <b>enlace seguro</b>. 💳';hablar(true,5);copy(t+'. Gracias.','Mensaje copiado, pégalo en WhatsApp');setTimeout(()=>location.href=waLink(t+'. Gracias.'),1800)};
 document.getElementById('waBtn').onclick=()=>{
 let t='Hola, ya dejé al día mi saldo pendiente';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=` (${fmt(monto)}${concepto?', '+concepto:''})`;
