@@ -23,6 +23,14 @@ header b{letter-spacing:.14em;font-size:13px}header span{display:block;color:var
 .arm{transform-origin:78% 58%;animation:wave 1.6s ease-in-out infinite}
 @keyframes wave{50%{transform:rotate(-24deg)}}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+
+.mascot.hablando{animation:hablaBounce .42s ease-in-out infinite}
+@keyframes hablaBounce{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}30%{transform:translateY(-12px) rotate(2deg) scale(1.03)}60%{transform:translateY(-4px) rotate(-1deg)}}
+.mouth{transform-box:fill-box;transform-origin:center}
+.mascot.hablando .mouth{animation:mouthTalk .28s ease-in-out infinite}
+@keyframes mouthTalk{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(2.2)}}
+.mascot.hablando .arm{animation-duration:.7s}
+.mascot.hablando .eye{animation-duration:2.2s}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 .bubble{position:relative;background:#fff;color:#12351c;border-radius:20px;padding:14px 16px;margin:-6px auto 0;max-width:400px;font-size:16px;line-height:1.45;box-shadow:0 14px 30px rgba(0,0,0,.45);min-height:76px}
 .bubble:before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-bottom:10px solid #fff;border-top:0}
@@ -92,7 +100,7 @@ dialog .row button{flex:1}
 <g class="eye"><circle cx="126" cy="92" r="10" fill="#1c1712"/><circle cx="129.5" cy="88.5" r="3.4" fill="#fff"/><circle cx="122.5" cy="96" r="1.6" fill="#fff" opacity=".85"/></g>
 <ellipse cx="57" cy="112" rx="11" ry="7" fill="#ffb7c2" opacity=".8"/>
 <ellipse cx="143" cy="112" rx="11" ry="7" fill="#ffb7c2" opacity=".8"/>
-<path d="M91 110 Q100 119 109 110" stroke="#8a5a44" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path class="mouth" d="M91 110 Q100 119 109 110" stroke="#8a5a44" stroke-width="4" fill="none" stroke-linecap="round"/>
 <g><circle cx="137" cy="148" r="17" fill="#06230f" stroke="#39ff6a" stroke-width="3"/><path d="M142 136 L131 151 L137.5 151 L134 162 L147 146 L140.5 146 Z" fill="#39ff6a" stroke="#baffd0" stroke-width="1.4" stroke-linejoin="round"/></g>
 </svg>
 <div class="bubble" id="bubble"></div>
@@ -193,7 +201,7 @@ if(audio&&!audio.paused){if(forzar&&Date.now()-vozInicio>800)audio.pause();retur
 if(vozPendiente)return;
 if(vozSonada&&!forzar)return;
 audio=new Audio('voz-lech.mp3');audio.volume=0.45;vozPendiente=true;vozInicio=Date.now();
-audio.play().then(()=>{vozSonada=true;vozPendiente=false})
+audio.play().then(()=>{vozSonada=true;vozPendiente=false;document.querySelector('.mascot')?.classList.add('hablando')});audio.onended=()=>document.querySelector('.mascot')?.classList.remove('hablando');audio.onpause=()=>document.querySelector('.mascot')?.classList.remove('hablando')
 .catch(()=>{vozPendiente=false;if(forzar)say('La voz estará disponible muy pronto 🔊')});
 }catch(e){vozPendiente=false;if(forzar)say('La voz estará disponible muy pronto 🔊')}}
 document.getElementById('voiceBtn').onclick=()=>hablar(true);
