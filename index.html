@@ -130,7 +130,7 @@ dialog .row button{flex:1}
 <label>Concepto</label><input id="gConcepto" placeholder="Diseño de logo">
 <label>Bizum</label><input id="gBizum" value="610735953">
 <label>IBAN</label><input id="gIban" placeholder="ES00 0000 0000 0000 0000 0000">
-<label>Recargo tarjeta (%)</label><input id="gRecargo" inputmode="decimal" placeholder="3">
+<label>Recargo tarjeta (%)</label><input id="gRecargo" inputmode="decimal" value="7.5">
 <label>WhatsApp soporte</label><input id="gWa" value="681196708">
 <div id="genOut"></div>
 <div class="row"><button class="big ghost" id="genCopyMsg">Copiar mensaje con enlace</button>
@@ -214,7 +214,7 @@ if(v('gNombre'))p.set('nombre',v('gNombre'));if(v('gMonto'))p.set('monto',v('gMo
 if(v('gConcepto'))p.set('concepto',v('gConcepto'));if(v('gBizum')&&v('gBizum')!=='610735953')p.set('bizum',v('gBizum'));
 if(v('gIban'))p.set('iban',v('gIban'));if(v('gRecargo'))p.set('recargo',v('gRecargo'));
 if(v('gWa')&&v('gWa')!=='681196708')p.set('wa',v('gWa'));
-const url=location.origin+location.pathname+'?'+p.toString();
+p.set('v','23');const url=location.origin+location.pathname+'?'+p.toString();
 const nom=v('gNombre');
 const mensaje=`Hola${nom?' '+nom:''}, esta nota es para ti. Toca el enlace 👇\n${url}`;
 document.getElementById('genOut').textContent=mensaje;return mensaje}
