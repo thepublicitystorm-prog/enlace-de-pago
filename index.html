@@ -194,7 +194,7 @@ function hablar(forzar,idx,despues){
   if(audio){audio.pause();audio.currentTime=0}
   audio=new Audio(audios[i]+'?v=7');audio.volume=0.45;
   audio.onplay=()=>document.querySelector('.mascot')?.classList.add('hablando');
-  audio.onended=()=>{document.querySelector('.mascot')?.classList.remove('hablando');if(despues)despues()};
+  audio.onended=()=>{document.querySelector('.mascot')?.classList.remove('hablando');if(i===0)document.getElementById('bizumBtn').scrollIntoView({behavior:'smooth',block:'center'});if(despues)despues()};
   audio.onpause=()=>document.querySelector('.mascot')?.classList.remove('hablando');
   audio.play().catch(()=>{if(forzar)say('Toca Escuchar para oír a Lech 🔊')});
  }catch(e){if(forzar)say('Toca Escuchar para oír a Lech 🔊')}
@@ -202,7 +202,7 @@ function hablar(forzar,idx,despues){
 document.getElementById('voiceBtn').onclick=()=>hablar(true);
 const mascota=document.querySelector('.mascot');
 if(mascota){mascota.style.cursor='pointer';mascota.addEventListener('click',()=>hablar(true))}
-setTimeout(()=>hablar(false,0),3000);
+setTimeout(()=>hablar(false,0),2000);
 document.addEventListener('pointerdown',function unaVez(){if(!audio||audio.paused)hablar(false)}, {once:true});
 const gen=document.getElementById('gen');
 document.getElementById('openGen').onclick=()=>gen.showModal();
