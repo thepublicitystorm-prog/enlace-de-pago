@@ -181,12 +181,12 @@ ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;x.save();x.translate(p.x,
 x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);x.restore()});
 if(t<95)requestAnimationFrame(anim);else c.remove()})()}
 function pick(id){document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.id===id))}
-const waLink=t=>`https://wa.me/34${wa}?text=${encodeURIComponent(t)}`;
+const waLink=t=>`https://api.whatsapp.com/send?phone=34${wa}&text=${encodeURIComponent(t)}`;
 document.getElementById('bizumBtn').onclick=()=>{pick('bizumBtn');copy(bizum,`Bizum copiado: ${bizum} 📱`);confetti();show(3)};
 document.getElementById('ibanBtn').onclick=()=>{pick('ibanBtn');if(iban){copy(iban.replace(/\s/g,''),'IBAN copiado 🏦');confetti();show(3)}
-else location.href=waLink('Hola, ¿me compartes el IBAN para dejar al día mi saldo pendiente? Gracias.')};
+else{let t='Hola, voy a dejar al día mi saldo pendiente por IBAN. ¿Me compartes tu número de IBAN, por favor?';if(nombre)t+=` Soy ${nombre}.`;if(monto>0)t+=` Mi saldo es ${fmt(monto)}.`;location.href=waLink(t+' Gracias.')}};
 document.getElementById('cardBtn').onclick=()=>{pick('cardBtn');confetti();
-let t='Hola, quiero solicitar mi enlace seguro con tarjeta';
+let t='Hola, voy a dejar al día mi saldo pendiente con tarjeta. ¿Me generas mi enlace seguro, por favor?';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=`. Mi saldo es ${fmt(monto)}`;
 if(recargo>0&&monto>0)t+=` y con el recargo del ${recargo}% serían ${fmt(monto*(1+recargo/100))}`;
 location.href=waLink(t+'. Gracias.')};
