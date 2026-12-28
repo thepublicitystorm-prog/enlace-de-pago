@@ -155,8 +155,7 @@ const hola=nombre?`¡Hola, <b>${nombre}</b>! 👋`:'¡Hola! 👋';
 const pasos=[
 `${hola} Soy <b>Lech</b>, tu amigo de Publicity Store. Te recuerdo que tienes un <b>saldo pendiente con nosotros</b>${concepto?` por <b>${concepto}</b>`:''}. <b>¿Te gustaría dejarlo al día por Bizum, por IBAN o con un enlace seguro? Tú eliges.</b>`,
 `¿Te gustaría dejarlo al día por <b>Bizum</b>? Toca la tarjeta y copias el número en un segundo. 📱`,
-`¿O prefieres por <b>IBAN</b>? También puedes pedir que te generemos un <b>enlace seguro</b> con tarjeta. Tú eliges, a tu manera. 💳`,
-`Cuando lo dejes al día, envíame el <b>soporte por WhatsApp</b> y listo. ¡Gracias por tu confianza! 💚`];
+`¿O prefieres por <b>IBAN</b>? También puedes pedir que te generemos un <b>enlace seguro</b> con tarjeta. Tú eliges, a tu manera. 💳`];
 let paso=0;const bubble=document.getElementById('bubble'),dots=[...document.querySelectorAll('#dots i')];
 function show(i){paso=Math.min(i,pasos.length-1);bubble.innerHTML=pasos[paso];
 bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
@@ -182,8 +181,8 @@ x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);x.restore()});
 if(t<95)requestAnimationFrame(anim);else c.remove()})()}
 function pick(id){document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.id===id))}
 const waLink=t=>`https://api.whatsapp.com/send?phone=34${wa}&text=${encodeURIComponent(t)}`;
-document.getElementById('bizumBtn').onclick=()=>{pick('bizumBtn');copy(bizum,`Bizum copiado: ${bizum} 📱`);confetti();show(3)};
-document.getElementById('ibanBtn').onclick=()=>{pick('ibanBtn');if(iban){copy(iban.replace(/\s/g,''),'IBAN copiado 🏦');confetti();show(3)}
+document.getElementById('bizumBtn').onclick=()=>{pick('bizumBtn');copy(bizum,`Bizum copiado: ${bizum} 📱`);confetti();hablar(true,3)};
+document.getElementById('ibanBtn').onclick=()=>{pick('ibanBtn');if(iban){copy(iban.replace(/\s/g,''),'IBAN copiado 🏦');confetti();hablar(true,3)}
 else{let t='Hola, voy a dejar al día mi saldo pendiente por IBAN. ¿Me compartes tu número de IBAN, por favor?';if(nombre)t+=` Soy ${nombre}.`;if(monto>0)t+=` Mi saldo es ${fmt(monto)}.`;location.href=waLink(t+' Gracias.')}};
 document.getElementById('cardBtn').onclick=()=>{pick('cardBtn');confetti();
 let t='Hola, voy a dejar al día mi saldo pendiente con tarjeta. ¿Me generas mi enlace seguro, por favor?';
