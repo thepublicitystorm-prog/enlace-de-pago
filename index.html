@@ -142,7 +142,7 @@ dialog .row button{flex:1}
 const q=new URLSearchParams(location.search);
 if(q.get('admin')==='1'){const b=document.getElementById('openGen');b.hidden=false;b.style.display=''}
 const nombre=q.get('nombre')||'',monto=parseFloat((q.get('monto')||'').replace(',','.')),
-concepto=q.get('concepto')||'',iban=q.get('iban')||'ES87 0182 0864 1802 0176 1968',recargo=parseFloat((q.get('recargo')||'').replace(',','.')),
+concepto=q.get('concepto')||'',iban=q.get('iban')||'ES87 0182 0864 1802 0176 1968',recargo=parseFloat((q.get('recargo')||'7.5').replace(',','.')),
 bizum=q.get('bizum')||'610735953',wa=(q.get('wa')||'681196708').replace(/\D/g,'');
 const esEjemplo=!nombre&&!(monto>0);
 const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
@@ -151,7 +151,7 @@ document.getElementById('con').textContent=concepto||(esEjemplo?'Así se verá e
 if(esEjemplo)document.getElementById('ej').innerHTML='<span class="ejemplo">SALDO DE EJEMPLO</span>';
 document.getElementById('bizumNum').textContent=bizum;
 document.getElementById('ibanNum').textContent=iban+' · Luis Chaparro · BBVA';
-if(recargo>0&&monto>0)document.getElementById('cardInfo').textContent=`Con tarjeta: ${fmt(monto*(1+recargo/100))} (incluye recargo del ${recargo}%)`;
+document.getElementById('cardInfo').textContent=monto>0?`Enlace seguro: ${fmt(monto*1.075)} (incluye recargo del 7,5% sobre ${fmt(monto)})`:'Enlace seguro con recargo del 7,5%';
 const hola=nombre?`¡Hola, <b>${nombre}</b>! 👋`:'¡Hola! 👋';
 const pasos=[
 `${hola} Soy <b>Lech</b>, tu amigo de Storm. Te recuerdo que tienes un <b>saldo pendiente con nosotros</b>${concepto?` por <b>${concepto}</b>`:''}. <b>¿Te gustaría dejarlo al día por Bizum, por IBAN o con un enlace seguro? Tú eliges.</b>`,
@@ -180,20 +180,20 @@ document.getElementById('ibanBtn').onclick=()=>{pick('ibanBtn');bubble.innerHTML
 document.getElementById('cardBtn').onclick=()=>{pick('cardBtn');confetti();
 let t='Hola, voy a dejar al día mi saldo pendiente con tarjeta. ¿Me generas mi enlace seguro, por favor?';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=`. Mi saldo es ${fmt(monto)}`;
-if(recargo>0&&monto>0)t+=` y con el recargo del ${recargo}% serían ${fmt(monto*(1+recargo/100))}`;
+if(monto>0)t+=`. Entiendo que por enlace seguro se suma un recargo del 7,5% y el total sería ${fmt(monto*1.075)}`;
 bubble.innerHTML='Perfecto, con <b>tarjeta</b>. Toca enviar en WhatsApp y te genero tu <b>enlace seguro</b>. 💳';hablar(true,5);setTimeout(()=>location.href=waLink(t+'. Gracias.'),1800)};
 document.getElementById('waBtn').onclick=()=>{
 let t='Hola, ya dejé al día mi saldo pendiente';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=` (${fmt(monto)}${concepto?', '+concepto:''})`;
 location.href=waLink(t+'. Aquí va mi soporte. ¡Gracias!')};
-let audio=null;
+let audio=null,saludado=false;
 const audios=['voz-lech.mp3','voz-bizum-final.mp3','voz-lech-2.mp3','voz-lech-3.mp3','voz-lech-iban.mp3','voz-lech-link.mp3'];
 function hablar(forzar,idx,despues){
  const i=(typeof idx==='number'?idx:paso);
  try{
   if(audio){audio.pause();audio.currentTime=0}
   audio=new Audio(audios[i]+'?v=7');audio.volume=0.45;
-  audio.onplay=()=>document.querySelector('.mascot')?.classList.add('hablando');
+  audio.onplay=()=>{if(i===0)saludado=true;document.querySelector('.mascot')?.classList.add('hablando')};
   audio.onended=()=>{document.querySelector('.mascot')?.classList.remove('hablando');if(i===0)document.getElementById('bizumBtn').scrollIntoView({behavior:'smooth',block:'center'});if(despues)despues()};
   audio.onpause=()=>document.querySelector('.mascot')?.classList.remove('hablando');
   audio.play().catch(()=>{if(forzar)say('Toca Escuchar para oír a Lech 🔊')});
@@ -203,7 +203,7 @@ document.getElementById('voiceBtn').onclick=()=>hablar(true);
 const mascota=document.querySelector('.mascot');
 if(mascota){mascota.style.cursor='pointer';mascota.addEventListener('click',()=>hablar(true))}
 setTimeout(()=>hablar(false,0),2000);
-document.addEventListener('pointerdown',function unaVez(){if(!audio||audio.paused)hablar(false)}, {once:true});
+document.addEventListener('pointerdown',()=>{if(!saludado)hablar(false,0)},true);
 const gen=document.getElementById('gen');
 document.getElementById('openGen').onclick=()=>gen.showModal();
 document.getElementById('genClose').onclick=()=>gen.close();
