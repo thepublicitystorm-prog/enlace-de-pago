@@ -187,7 +187,7 @@ let t='Hola, ya dejé al día mi saldo pendiente';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=` (${fmt(monto)}${concepto?', '+concepto:''})`;
 location.href=waLink(t+'. Aquí va mi soporte. ¡Gracias!')};
 let audio=null;
-const audios=['voz-lech.mp3','voz-lech-1.mp3','voz-lech-2.mp3','voz-lech-3.mp3','voz-lech-iban.mp3','voz-lech-link.mp3'];
+const audios=['voz-lech.mp3','voz-bizum-final.mp3','voz-lech-2.mp3','voz-lech-3.mp3','voz-lech-iban.mp3','voz-lech-link.mp3'];
 function hablar(forzar,idx,despues){
  const i=(typeof idx==='number'?idx:paso);
  try{
