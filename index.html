@@ -192,7 +192,7 @@ try{
 if(audio&&!audio.paused){if(forzar&&Date.now()-vozInicio>800)audio.pause();return}
 if(vozPendiente)return;
 if(vozSonada&&!forzar)return;
-audio=new Audio('voz-lech.mp3');vozPendiente=true;vozInicio=Date.now();
+audio=new Audio('voz-lech.mp3');audio.volume=0.45;vozPendiente=true;vozInicio=Date.now();
 audio.play().then(()=>{vozSonada=true;vozPendiente=false})
 .catch(()=>{vozPendiente=false;if(forzar)say('La voz estará disponible muy pronto 🔊')});
 }catch(e){vozPendiente=false;if(forzar)say('La voz estará disponible muy pronto 🔊')}}
@@ -200,6 +200,7 @@ document.getElementById('voiceBtn').onclick=()=>hablar(true);
 const mascota=document.querySelector('.mascot');
 if(mascota){mascota.style.cursor='pointer';mascota.addEventListener('click',()=>hablar(true))}
 document.addEventListener('pointerdown',()=>{if(!vozSonada)hablar(false)},{once:true});
+setTimeout(()=>{if(!vozSonada)hablar(false)},3000);
 hablar(false);
 const gen=document.getElementById('gen');
 document.getElementById('openGen').onclick=()=>gen.showModal();
