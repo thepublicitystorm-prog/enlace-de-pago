@@ -76,7 +76,7 @@ dialog .row{display:flex;gap:10px;margin-top:16px}
 dialog .row button{flex:1}
 .ghost{background:none;border:1px solid rgba(255,255,255,.3);color:var(--mut)}
 #genOut{word-break:break-all;font-size:12px;color:var(--neon);margin-top:12px;line-height:1.5}
-</style></head><body>
+.burbuja{position:absolute;top:-14px;right:14px;background:#fff;color:#0a7a33;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4);animation:flota 1.2s ease-in-out infinite;pointer-events:none}.opt{position:relative}@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}</style></head><body>
 <div class="bg"></div>
 <script>for(let i=0;i<14;i++){const o=document.createElement('div');o.className='orb';const s=4+Math.random()*10;o.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;top:${Math.random()*100}dvh;background:${i%3?'#39ff6a':'#e8c476'};animation-delay:${-Math.random()*7}s`;document.body.appendChild(o)}</script>
 <div class="wrap">
@@ -159,6 +159,7 @@ const pasos=[
 `¿O prefieres por <b>IBAN</b>? También puedes pedir que te generemos un <b>enlace seguro</b> con tarjeta. Tú eliges, a tu manera. 💳`];
 let paso=0;const bubble=document.getElementById('bubble');bubble.innerHTML=pasos[0];
 document.querySelectorAll('.opt').forEach(b=>{const m=document.createElement('span');m.className='miniLech';m.innerHTML=document.querySelector('.mascot').outerHTML;b.appendChild(m);b.addEventListener('click',()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.remove('conLech'));b.classList.add('conLech')})});
+[['bizumBtn','Bizum 👆'],['ibanBtn','IBAN 👆'],['cardBtn','Enlace 👆']].forEach(([id,t])=>{const b=document.createElement('span');b.className='burbuja';b.textContent=t;document.getElementById(id).appendChild(b)});
 const toast=document.getElementById('toast');let tt;
 function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600)}
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);say(msg)}
