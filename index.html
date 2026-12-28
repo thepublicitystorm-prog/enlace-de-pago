@@ -142,7 +142,7 @@ dialog .row button{flex:1}
 const q=new URLSearchParams(location.search);
 if(q.get('admin')==='1'){const b=document.getElementById('openGen');b.hidden=false;b.style.display=''}
 const nombre=q.get('nombre')||'',monto=parseFloat((q.get('monto')||'').replace(',','.')),
-concepto=q.get('concepto')||'',iban=q.get('iban')||'',recargo=parseFloat((q.get('recargo')||'').replace(',','.')),
+concepto=q.get('concepto')||'',iban=q.get('iban')||'ES87 0182 0864 1802 0176 1968',recargo=parseFloat((q.get('recargo')||'').replace(',','.')),
 bizum=q.get('bizum')||'610735953',wa=(q.get('wa')||'681196708').replace(/\D/g,'');
 const esEjemplo=!nombre&&!(monto>0);
 const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
@@ -150,7 +150,7 @@ document.getElementById('amt').textContent=monto>0?fmt(monto):fmt(50);
 document.getElementById('con').textContent=concepto||(esEjemplo?'Así se verá el enlace de cada cliente':'');
 if(esEjemplo)document.getElementById('ej').innerHTML='<span class="ejemplo">SALDO DE EJEMPLO</span>';
 document.getElementById('bizumNum').textContent=bizum;
-document.getElementById('ibanNum').textContent=iban||'Toca para pedirlo por WhatsApp';
+document.getElementById('ibanNum').textContent=iban+' · Luis Chaparro · BBVA';
 if(recargo>0&&monto>0)document.getElementById('cardInfo').textContent=`Con tarjeta: ${fmt(monto*(1+recargo/100))} (incluye recargo del ${recargo}%)`;
 const hola=nombre?`¡Hola, <b>${nombre}</b>! 👋`:'¡Hola! 👋';
 const pasos=[
