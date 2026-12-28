@@ -187,24 +187,31 @@ document.getElementById('waBtn').onclick=()=>{
 let t='Hola, ya dejé al día mi saldo pendiente';
 if(nombre)t+=`, soy ${nombre}`;if(monto>0)t+=` (${fmt(monto)}${concepto?', '+concepto:''})`;
 location.href=waLink(t+'. Aquí va mi soporte. ¡Gracias!')};
-let audio=null,saludado=false;
+let audio=null,saludado=false,intentandoSaludo=false;
 const audios=['voz-lech.mp3','voz-bizum-final.mp3','voz-lech-2.mp3','voz-lech-3.mp3','voz-lech-iban.mp3','voz-lech-link.mp3'];
+const audioIntro=new Audio(audios[0]+'?v=8');audioIntro.preload='auto';audioIntro.volume=0.45;
 function hablar(forzar,idx,despues){
  const i=(typeof idx==='number'?idx:paso);
+ if(i===0&&(saludado||intentandoSaludo))return;
  try{
-  if(audio){audio.pause();audio.currentTime=0}
-  audio=new Audio(audios[i]+'?v=7');audio.volume=0.45;
-  audio.onplay=()=>{if(i===0)saludado=true;document.querySelector('.mascot')?.classList.add('hablando')};
+  if(audio&&audio!==audioIntro){audio.pause();audio.currentTime=0}
+  audio=i===0?audioIntro:new Audio(audios[i]+'?v=8');audio.volume=0.45;
+  if(i===0)intentandoSaludo=true;
+  audio.onplay=()=>{if(i===0){saludado=true;intentandoSaludo=false}document.querySelector('.mascot')?.classList.add('hablando')};
   audio.onended=()=>{document.querySelector('.mascot')?.classList.remove('hablando');if(i===0)document.getElementById('bizumBtn').scrollIntoView({behavior:'smooth',block:'center'});if(despues)despues()};
   audio.onpause=()=>document.querySelector('.mascot')?.classList.remove('hablando');
-  audio.play().catch(()=>{if(forzar)say('Toca Escuchar para oír a Lech 🔊')});
- }catch(e){if(forzar)say('Toca Escuchar para oír a Lech 🔊')}
+  const promesa=audio.play();
+  if(promesa)promesa.then(()=>{if(i===0){saludado=true;intentandoSaludo=false}}).catch(()=>{if(i===0)intentandoSaludo=false;if(forzar)say('Toca Escuchar para oír a Lech 🔊')});
+ }catch(e){if(i===0)intentandoSaludo=false;if(forzar)say('Toca Escuchar para oír a Lech 🔊')}
 }
 document.getElementById('voiceBtn').onclick=()=>hablar(true);
 const mascota=document.querySelector('.mascot');
 if(mascota){mascota.style.cursor='pointer';mascota.addEventListener('click',()=>hablar(true))}
-setTimeout(()=>hablar(false,0),2000);
-document.addEventListener('pointerdown',()=>{if(!saludado)hablar(false,0)},true);
+hablar(false,0);
+requestAnimationFrame(()=>hablar(false,0));
+addEventListener('pageshow',()=>hablar(false,0));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)hablar(false,0)});
+['pointerdown','touchstart','click','keydown'].forEach(evento=>document.addEventListener(evento,()=>{if(!saludado)hablar(false,0)},true));
 const gen=document.getElementById('gen');
 document.getElementById('openGen').onclick=()=>gen.showModal();
 document.getElementById('genClose').onclick=()=>gen.close();
@@ -214,7 +221,7 @@ if(v('gNombre'))p.set('nombre',v('gNombre'));if(v('gMonto'))p.set('monto',v('gMo
 if(v('gConcepto'))p.set('concepto',v('gConcepto'));if(v('gBizum')&&v('gBizum')!=='610735953')p.set('bizum',v('gBizum'));
 if(v('gIban'))p.set('iban',v('gIban'));if(v('gRecargo'))p.set('recargo',v('gRecargo'));
 if(v('gWa')&&v('gWa')!=='681196708')p.set('wa',v('gWa'));
-p.set('v','23');const url=location.origin+location.pathname+'?'+p.toString();
+p.set('v','24');const url=location.origin+location.pathname+'?'+p.toString();
 const nom=v('gNombre');
 const mensaje=`Hola${nom?' '+nom:''}, esta nota es para ti. Toca el enlace 👇\n${url}`;
 document.getElementById('genOut').textContent=mensaje;return mensaje}
